@@ -1,6 +1,6 @@
 #email sending tool--1.SMTPlib, email
 from langchain.tools import tool
-
+import os
 import smtplib
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
@@ -8,8 +8,8 @@ from email.mime.text import MIMEText
 # 1. Setup SMTP connection details
 smtp_server = "smtp.gmail.com"#free public gmail server
 smtp_port = 587
-sender_email = "<your-email-address>"
-password = "<your-email-app-password-16-characters-fixed>"  # Use an App Password for Gmail
+sender_email = os.getenv("GMAIL_ADDRESS")
+password = os.getenv("GMAIL_APP_PASSWORD")  # Use an App Password for Gmail
 
 
 
